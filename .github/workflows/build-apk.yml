@@ -12,6 +12,11 @@ jobs:
       - name: Descargar código
         uses: actions/checkout@v4
 
+      - name: Preparar carpeta www con el index.html
+        run: |
+          mkdir -p www
+          cp index.html www/index.html
+
       - name: Configurar Node
         uses: actions/setup-node@v4
         with:
@@ -23,16 +28,17 @@ jobs:
           distribution: temurin
           java-version: 21
 
-      - name: Preparar carpeta www
-        run: |
-          mkdir -p www
-          cp index.html www/index.html
-
       - name: Instalar dependencias
         run: npm install
 
       - name: Agregar plataforma Android
         run: npx cap add android
+
+      - name: Plugin nativo para guardar archivos
+        run: |
+          DIR=android/app/src/main/java/com/versatilidad/loop
+          cp native-patches/SaveFilePlugin.java $DIR/SaveFilePlugin.java
+          cp native-patches/MainActivity.java $DIR/MainActivity.java
 
       - name: Sincronizar Capacitor
         run: npx cap sync android
@@ -47,5 +53,5 @@ jobs:
       - name: Subir APK como artefacto
         uses: actions/upload-artifact@v4
         with:
-          name: acordes-apk
+          name: loop-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
