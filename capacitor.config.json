@@ -1,6 +1,9 @@
 {
-  "appId": "com.versatilidad.acordes",
-  "appName": "Acordes",
+  "appId": "com.versatilidad.loop",
+  "appName": "Creador Loop",
   "webDir": "www",
-  "bundledWebRuntime": false
+  "bundledWebRuntime": false,
+  "android": {
+    "allowMixedContent": true
+  }
 }

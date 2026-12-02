@@ -1,7 +1,7 @@
 {
-  "name": "acordes-app",
+  "name": "loop-creador-versatilidad-musical",
   "version": "1.0.0",
-  "description": "Versatilidad Musical - Aprendiendo Acordes",
+  "description": "Creador y editor de loops - Versatilidad Musical",
   "dependencies": {
     "@capacitor/core": "^8.5.0",
     "@capacitor/cli": "^8.5.0",
