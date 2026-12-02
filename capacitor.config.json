@@ -1,0 +1,6 @@
+{
+  "appId": "com.versatilidad.acordes",
+  "appName": "Acordes",
+  "webDir": "www",
+  "bundledWebRuntime": false
+}
